@@ -1,29 +1,33 @@
 # Transferio — showcase
 
-Windows desktop app that prepares voucher and chart-of-accounts files for moving accounting data from Zirve to Luca, two widely used Turkish accounting systems.
+Windows desktop app that moves accounting data from Zirve to Luca, two widely used Turkish accounting systems: it prepares voucher and chart-of-accounts files, transfers them to Luca automatically and checks the result against Zirve.
 
 **Website:** [skynonlabs.com/transferio](https://skynonlabs.com/transferio.html) · [Türkçe](README.tr.md)
 
-> Showcase only; source code is private.
+> Showcase only; source code is private. Transferio is a paid product, contact hello@skynonlabs.com for licensing.
 
 | | |
 |---|---|
-| ![Detection](images/01-tespit.webp) | ![Year and period](images/02-yil-donem.webp) |
-| ![Company](images/03-firma-secimi.webp) | ![Ready](images/04-hazirlandi.webp) |
-| ![Notifications](images/06-bildirimler.webp) | ![Luca tracking](images/14-luca-islem-takip.webp) |
+| ![Company and period](images/01-firma-ve-donem.webp) | ![Automatic transfer](images/03-otomatik-aktarim.webp) |
+| ![Connected to Luca](images/02-luca-baglan.webp) | ![Edit your list](images/04-liste-duzenle.webp) |
+| ![Settings](images/05-ayarlar.webp) | |
+
+Screenshots use fictional company names.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  Z[(Zirve SQL, read-only)] --> T[Transferio 5-step wizard]
-  T --> O[Luca-ready voucher packages + logs + period summaries]
-  O --> L[Luca import]
+  Z[(Zirve SQL, read-only)] --> T[Transferio 3-step flow]
+  T --> L[Luca: chart of accounts + vouchers]
+  L --> C[Trial balance and voucher check against Zirve]
 ```
 
-- **Read-only by design:** never writes to the database or touches Zirve files; output goes to a separate folder.
-- **Real pre-flight checks:** host, SQL server, database connection, company data files, template, output folder and licence are actually tested before you start.
+- **3 steps:** connect to Luca, pick companies and period, then watch the automatic transfer with a per-company result.
+- **Read-only on Zirve:** never writes to the database or touches Zirve files; output goes to a separate folder.
+- **Zirve ↔ Luca check:** the trial balance and voucher summary are compared account by account; a difference shows the account code, name and both amounts. Unbalanced vouchers stop the transfer with a clear reason.
+- **Your own list:** remove companies you do not want from the transfer list, search them and bring them back later; nothing is deleted in Zirve or Luca.
 - **Safe packaging:** vouchers split into 50-voucher packages with debit/credit balance checks.
-- Free for a single company; bulk preparation in Pro.
+- **Licensing:** paid, contact hello@skynonlabs.com.
 
 © 2026 Skynon Labs Ltd. All rights reserved. · hello@skynonlabs.com
